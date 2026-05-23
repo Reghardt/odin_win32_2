@@ -37,13 +37,15 @@ main :: proc(){
     wc.cbWndExtra = 0
     wc.hInstance = hInstance
 
+    // test := win.L(win.IDI_APPLICATION)
+
     // test := utf16.encode_string_to_cstring16(string(win.IDI_APPLICATION))
-    // wc.hIcon = win.LoadIconW(nil, win.L(test))
-    // wc.hCursor = win.LoadCursorW(nil, win.IDC_ARROW)
+    wc.hIcon = win.LoadIconW(nil, cast(win.wstring)cast(rawptr)win.IDI_APPLICATION)
+    wc.hCursor = win.LoadCursorW(nil, cast(win.wstring)cast(rawptr)win.IDC_CROSS)
     wc.hbrBackground = cast(win.HBRUSH)cast(uintptr)(win.COLOR_WINDOW + 1)
     wc.lpszMenuName  = nil;
     wc.lpszClassName  = cast(cstring16)g_szClassName
-    // wc.hIconSm = win.LoadIconW(nil, win.IDI_APPLICATION)
+    wc.hIconSm = win.LoadIconW(nil, cast(win.wstring)cast(rawptr)win.IDI_APPLICATION)
 
     if(!cast(bool)win.RegisterClassExW(&wc))
     {
